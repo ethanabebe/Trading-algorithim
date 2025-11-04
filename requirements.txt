@@ -1,0 +1,20 @@
+# Core dependencies
+Flask==3.0.0
+flask-cors==4.0.0
+yfinance==0.2.33
+pandas==2.1.4
+numpy==1.26.2
+polars==0.20.2
+requests==2.31.0
+certifi==2023.11.17
+sympy==1.12
+matplotlib==3.8.2
+mplfinance==0.12.10b0
+
+# For PyQt5 (optional, for matplotlib backend)
+# Uncomment if you want to use PyQt5 backend
+# PyQt5==5.15.10
+
+# Additional dependencies for enhanced features
+python-dotenv==1.0.0
+gunicorn==21.2.0  # For production deployment

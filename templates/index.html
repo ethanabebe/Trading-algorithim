@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trading Algorithm Dashboard - AI-Powered Market Analysis</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-left">
+                <div class="logo">
+                    <i class="fas fa-chart-line"></i>
+                    <span>TradingAI</span>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#" class="active">Markets</a></li>
+                    <li><a href="#">Portfolio</a></li>
+                    <li><a href="#">Analysis</a></li>
+                    <li><a href="#">News</a></li>
+                    <li><a href="#">Screener</a></li>
+                </ul>
+            </div>
+            <div class="nav-right">
+                <button class="run-btn" id="runAlgorithm">
+                    <i class="fas fa-play"></i>
+                    RUN ALGORITHM
+                </button>
+                <div class="user-menu">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Market Ticker Tape -->
+    <div class="ticker-tape">
+        <div class="ticker-container" id="tickerContainer">
+            <!-- Ticker items will be populated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+        <!-- Market Indices Section -->
+        <section class="market-indices">
+            <h2 class="section-title">Market Overview</h2>
+            <div class="indices-grid" id="indicesGrid">
+                <!-- Market indices cards will be populated here -->
+            </div>
+        </section>
+
+        <!-- Algorithm Results Section (Hidden initially) -->
+        <section class="algorithm-results" id="algorithmResults" style="display: none;">
+            <div class="results-header">
+                <h2 class="section-title">
+                    <i class="fas fa-robot"></i>
+                    Algorithm Analysis Results
+                </h2>
+                <button class="close-results" id="closeResults">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="results-content">
+                <!-- Recommendation Card -->
+                <div class="recommendation-card">
+                    <h3>Top Recommendation</h3>
+                    <div class="recommendation-details" id="recommendationDetails">
+                        <!-- Will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Chart Section with Multiple Views -->
+                <div class="chart-section">
+                    <div class="chart-controls">
+                        <button class="chart-btn active" data-chart="price">Price Prediction</button>
+                        <button class="chart-btn" data-chart="candlestick">Candlestick</button>
+                        <button class="chart-btn" data-chart="sharpe">Sharpe Series</button>
+                        <button class="chart-btn" data-chart="volume">Volume Analysis</button>
+                        <button class="chart-btn" data-chart="technical">Technical Indicators</button>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="priceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Metrics Grid -->
+                <div class="metrics-grid" id="metricsGrid">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+
+                <!-- Summary Section -->
+                <div class="summary-card" id="summaryCard">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Two Column Layout -->
+        <div class="content-grid">
+            <!-- Left Column - News & Analysis -->
+            <div class="left-column">
+                <!-- News Section -->
+                <section class="news-section">
+                    <div class="section-header">
+                        <h2 class="section-title">Latest News</h2>
+                        <a href="#" class="see-all">See All</a>
+                    </div>
+                    <div class="news-list" id="newsList">
+                        <!-- News items will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Market Analysis -->
+                <section class="analysis-section">
+                    <h2 class="section-title">Market Analysis</h2>
+                    <div class="analysis-cards">
+                        <div class="analysis-card">
+                            <div class="card-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <h3>Sector Performance</h3>
+                            <p>Technology leads gains with +2.4% today</p>
+                            <a href="#" class="card-link">View Details <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="analysis-card">
+                            <div class="card-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <h3>Global Markets</h3>
+                            <p>Asian markets close mixed, Europe opens higher</p>
+                            <a href="#" class="card-link">View Details <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="analysis-card">
+                            <div class="card-icon">
+                                <i class="fas fa-coins"></i>
+                            </div>
+                            <h3>Crypto Update</h3>
+                            <p>Bitcoin surges past $106,000 milestone</p>
+                            <a href="#" class="card-link">View Details <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column - Trending & Movers -->
+            <div class="right-column">
+                <!-- Trending Stocks -->
+                <section class="trending-section">
+                    <h2 class="section-title">Trending Now</h2>
+                    <div class="trending-list" id="trendingList">
+                        <!-- Trending items will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Market Movers -->
+                <section class="movers-section">
+                    <h2 class="section-title">Market Movers</h2>
+                    <div class="movers-tabs">
+                        <button class="tab-btn active" data-tab="gainers">Top Gainers</button>
+                        <button class="tab-btn" data-tab="losers">Top Losers</button>
+                        <button class="tab-btn" data-tab="active">Most Active</button>
+                    </div>
+                    <div class="movers-content" id="moversContent">
+                        <!-- Movers list will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Quick Stats -->
+                <section class="stats-section">
+                    <h2 class="section-title">Market Statistics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <span class="stat-label">NYSE Volume</span>
+                            <span class="stat-value">4.2B</span>
+                            <span class="stat-change positive">+12.3%</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">NASDAQ Volume</span>
+                            <span class="stat-value">5.8B</span>
+                            <span class="stat-change positive">+8.7%</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Advances</span>
+                            <span class="stat-value">2,143</span>
+                            <span class="stat-change">62%</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-label">Declines</span>
+                            <span class="stat-value">1,287</span>
+                            <span class="stat-change">38%</span>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Markets</h3>
+                <ul>
+                    <li><a href="#">Stocks</a></li>
+                    <li><a href="#">Indices</a></li>
+                    <li><a href="#">Commodities</a></li>
+                    <li><a href="#">Cryptocurrencies</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Tools</h3>
+                <ul>
+                    <li><a href="#">Algorithm</a></li>
+                    <li><a href="#">Screener</a></li>
+                    <li><a href="#">Portfolio</a></li>
+                    <li><a href="#">Watchlist</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Research</h3>
+                <ul>
+                    <li><a href="#">Analysis</a></li>
+                    <li><a href="#">Reports</a></li>
+                    <li><a href="#">Calendar</a></li>
+                    <li><a href="#">Statistics</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>About</h3>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                    <li><a href="#">Terms</a></li>
+                    <li><a href="#">Privacy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 TradingAI. Powered by Advanced Machine Learning Algorithms.</p>
+        </div>
+    </footer>
+
+    <!-- Loading Modal -->
+    <div class="loading-modal" id="loadingModal">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <h3>Running Algorithm Analysis...</h3>
+            <p>Analyzing market patterns and calculating optimal trades</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
