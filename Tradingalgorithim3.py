@@ -145,7 +145,7 @@ class companydata:
 
     # ---------- Batch loop over a JSON list ----------
     @staticmethod
-    def runloop(limit: int = 160, json_path: str = "company_tickers_exchange.json", period: str = "1y") -> np.ndarray:
+    def runloop(limit: int = 320, json_path: str = "company_tickers_exchange.json", period: str = "1y") -> np.ndarray:
         """
         Expects JSON like: {"data": [["...", "...", "TICKER"], ...]}
         Returns array [[name_or_ticker, zscore], ...]
@@ -667,8 +667,7 @@ class companydata:
         return companies
     @staticmethod
     def comparecompanies():
-        #companies = companydata.reccomendcompany()
-        companies = ["GS"]
+        companies = companydata.reccomendcompany()
         halflives = [companydata.returnhalflife(i) for i in companies]
         paired = list(zip(companies, halflives))
         best_company, best_halflife = min(paired, key=lambda x: x[1])

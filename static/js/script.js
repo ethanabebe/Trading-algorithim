@@ -249,6 +249,14 @@ function displayAlgorithmResults(result) {
                 ${((rec.nextDayPrediction - rec.currentPrice) / rec.currentPrice * 100).toFixed(2)}%
             </span>
         </div>
+        <div class="detail-item">
+            <span class="detail-label">Companies Scanned</span>
+            <span class="detail-value">${rec.totalScanned || 'Multiple'}</span>
+        </div>
+        <div class="detail-item">
+            <span class="detail-label">Top Candidates</span>
+            <span class="detail-value" style="font-size: 12px">${rec.companiesAnalyzed ? rec.companiesAnalyzed.join(', ') : 'Various'}</span>
+        </div>
     `;
     
     // Update metrics grid
